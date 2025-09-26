@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shopiverse</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" /> 
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body{
+        background-color: #f9fafb;
+        color: #111827;
+    }
+    header{
+        background-color: white;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    .header-container{
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 16px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .logo{
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #3a86ff;
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+      
+    }
+    .logo i{
+        margin: 8px;
+        color: #ff006e;
+    }
+    .search-bar {
+    margin: 0 auto;   /* left aur right se equal space */
+    position: relative;
+    width: 500px;     /* apni marzi ki width */
+    margin-left: 500px;
+}
+    .search-bar input{
+        width: 100%;
+        padding: 0.8rem 1.5rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 30px;
+        font-size: 16px;
+        outline: none;
+        transition: all 0.3s;
+    }
+    .search-bar input:focus{
+        background-color: #f1f4f8;
+        box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.2);
+    }
+    .search-bar button{
+        position: absolute;
+        right: 5px;
+        top: 8px;
+        background-color: #3a86ff;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        padding: 8px 19.2px;
+        cursor: pointer;
+    }
+    .search-bar button:hover{
+        background-color: #2667cc;
+    }
+    .nav-icons{
+        display: flex;
+        gap: 24px;
+    }
+    .nav-icon{
+        position: relative;
+        cursor: pointer;
+        font-size: 19.2px;
+        color: #1f2937;
+        transition: color 0.3s;
+    }
+    .nav-icon:hover{
+        color: #3a86ff;
+    }
+    .nav-icon .badge{
+        position: absolute;
+        top: -8px;
+        right: -10px;
+        background-color: #ff006e;
+        color:white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .hero{
+        background:linear-gradient(135deg, rgba(58, 134, 255, 0.1) 0%, rgba(255, 0, 110, 0.5)100%);
+        padding: 48px 32px;
+        margin-bottom: 32px;
+    }
+    .hero-container{
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-items: center;
+        justify-content: center;
+    }
+    .hero-content{
+        flex: 1;
+        padding-right: 32px;
+    }
+    .hero-title{
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #1f2937;
+    }
+    .hero-subtitle{
+        font-size: 1.2rem;
+        color: #4b5563;
+        margin-bottom: 2rem;
+        line-height: 1.6rem;
+    }
+    .hero-buttons{
+        display: flex;
+        gap: 1rem;
+    }
+    .btn{
+        padding: 0.8rem;
+        border-radius: 30px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    .btn1{
+        background-color: #3a86ff;
+        color: white;
+        border: 2px solid #3a86ff;
+    }
+    .btn1:hover{
+        background-color: #2667cc;
+    }
+    .btn2{
+        background-color: transparent;
+        color: #2667cc;
+        border: 2px solid #3a86fa;
+    }
+    .btn2:hover{
+        background-color: #3a86ff;
+        color: white;
+    }
+    .hero-image{
+        flex: 1;
+        position: relative;
+        height: 400px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        background-color: white;
+    }
+    .hero-image img{
+        width: 100%;
+        height: 92%;
+        object-fit: cover;
+        transition: transform 0.5s;
+    }
+    .hero-image img:hover{
+        transform: scale(1.05);
+    }
+   .categories{
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+          }
+    .section-tile{
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+
+     .view-all{
+            color: #2667cc;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            background-color: #2667cc;
+            padding: 10px 16px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+          }
+   .view-all:hover{
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+           }
+
+     .category-grid{
+            display: flex;
+            grid-template-columns: repeat(auto-fill, minmax(200, 1152px));
+            gap: 1.5rem;
+           }
+     .category-card{
+            background-color: white;
+            width: 240px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            text-align: center;
+            padding: 1.5rem;
+           }
+   .category-card:hover{
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+           }
+.category-icon{
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: rgba(58, 134, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #3a86ff;
+           }
+     .category-name{
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+           }
+    .category-count{
+            font-size: 0.8rem;
+            color: #9ca3af;
+           }
+    .product{
+        padding: 2rem;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    .product-grid{
+        display: flex;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+    }
+    .product card{
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition:  all 0.3s;
+        position: relative;
+        display: flex;
+    }
+    .product-card:hover{
+        transform: translateY(5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    .product-badge{
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: #ff006e;
+        color: white;
+        padding: 0.3rem 0.6rem;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        font-weight: 600;
+    }
+
+    .wishlist-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+        background-color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 5px rgb(0, 0, 0, 0.1);
+        transition: all 0.3s;
+        color: #9ca3af;
+    }
+
+    .wishlist-btn:hover{
+          color: #ff006e;
+
+    }
+
+     .wishlist-btn.active {
+       color: #ff006e;
+
+     }
+
+     .product-image {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+        position: relative;
+    }
+
+     .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transforn 0.5s;
+     }
+
+     .product-image:hover .product-image img {
+        transform: scale(1.05);
+     }
+
+     .quick-view{
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 0.5rem;
+        align-items: center;
+        font-size: 0.8rem;
+        font-weight: 500;
+        transform: translateY(100%);
+        transition: transform 0.3s;
+     }
+
+     .product-card:hover .quick-view {
+        transform: translateY(0);      
+     }
+
+     .product-info{
+        padding: 1rem;      
+     }
+
+     .product-category{
+        font-size: 0.8rem;
+        color: #9ca3af;
+        margin-bottom: 0.3rem;
+
+     }
+
+     .product-name{
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+     }
+
+     .product-price{
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+
+     }
+
+     .current-price{
+        font-weight: 700;
+        color: #3a86ff;
+        font-size: 1.1rem;
+     }
+
+     .old-price {
+        font-size: 0.8rem;
+        color: #9ca3af;
+        text-decoration: line-through;
+     }
+
+     .product-rating{
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        margin-bottom: 1rem;
+     }
+
+     .stars{
+        color: #fbbf24;
+
+     }
+
+     .rating-count{
+        font-size: 0.8rem;
+        color: #9ca3af;
+
+     }
+
+     .add-to-cart{
+        width: 100%;
+        height: 40px;
+        padding: 10px;
+        background: #3a86ff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+     }
+     .add-to-card:hover{
+        background: #2667cc;
+     }
+     .features { 
+   background: white;
+   padding: 3rem 2rem;
+   margin-top: 2rem;
+}
+.feature-container{   /* pehle tumne galti se features-container likha tha */
+   max-width: 1400px;
+   margin: 0 auto;
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+   gap: 2rem;
+}
+.feature-card{
+   display: flex;
+   gap: 1rem;
+   padding: 1rem;
+   background: #fff;
+   border-radius: 8px;
+   box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+   transition: all 0.3s ease;
+   cursor: pointer;
+}
+.feature-card:hover{
+   transform: translateY(-5px);
+   box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.feature-icon{
+   font-size: 1.8rem;
+   color: #3a86ff;
+}
+.feature-content h3{
+   font-weight: 600;
+   margin-bottom: 0.5rem;
+}
+.feature-content p{
+   color: #6b7280;
+   font-size: 0.9rem;
+   line-height: 1.6rem;
+}
+      .footer{
+        background: #1f2937;
+        color: white;
+        padding: 4rem 2rem 2rem;
+
+      }
+       .footer-container{
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        grid-template-columns: repeat(auto-fit, minmax(200, 1fr));
+        gap: 2rem;
+        justify-content: space-between;
+       }
+       .footer-col h3{
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        position: relative;
+       }
+        .footer-col h3::after{
+            content:'';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 3px;
+            background-color: #3a86ff;
+        }
+        .footer-col ul{
+            list-style: none;
+        }
+        .footer-col li{
+            margin-bottom: 0.8rem;
+        }
+        .footer-col a{
+            color: black;
+        }
+        .footer-col a:hover{
+            color: blue;
+        }
+        .social-link{
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+         .social-link a{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+         }
+         .social-link a:hover{
+            background: #3a86ff;
+            transform: translateY(-3px);
+         }
+         .newsletter input{
+            width: 100%;
+            padding: 0.8rem;
+            background-color: rgba(255, 255, 255,0.1);
+            border: none;
+            border-radius: 5px;
+            border-color: #ff006e;
+            color: black;
+            margin-bottom: 1rem;
+         }
+           .newsletter input::placeholder{
+            color: black;
+           }
+           .newsletter button{
+            width: 100%;
+            padding: 0.8rem;
+            background: #3a86ff;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+           }
+            .newsletter button:hover{
+                background: #2667cc;
+            }
+            .copyright{
+                text-align: center;
+                padding-top: 2rem;
+                margin-bottom: 2rem;
+                border-top: 1px solid rgba(255, 255, 255,0.1);
+                color: #9ca3af;
+                font-size: 0.9rem;
+            }
+        
+     
+
+
+</style>
+<body>
+    <header>
+       <div class="header-container">
+        <a href="index.html" class="logo">
+
+            <i class="fas fa-shopping-bag"> shopiverse</i>
+        </a>
+        
+         <div class="search-bar">
+        <input type="text" placeholder="Search For Product">
+        <button><i class="fas fa-search"></i></button>
+       </div>
+
+       <div class="nav-icons">
+        <div class="nav icon">
+            <a href="Register now.html"><i class="fas fa-user"></i></a>
+        </div>
+
+        <div class="nav-icon">
+            <i class="fas fa-heart"></i>
+            <span class="badge">3</span>
+        </div>
+        
+        <div class="nav-icon">
+            <a href="product.html"><i class="fas fa-cart-shopping"></i></a>
+            <span class="badge">5</span>
+        </div>
+       </div>
+       </div>
+    </header>
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <h1 class="hero-title">Azadi sale 2025</h1>
+            <p class="hero-subtitle">“Azadi ek azeem naimat hai,<br>jise hum apni mehnat aur wafadari se mehfooz rakhte hain.”<br>
+“Pakistan Zindabad  ek roshan mustaqbil ki umeed ke saath.”</p>
+          <div class="hero-buttons">
+            <button class="btn btn1"><a href="product.html">Shop Now</a></button>
+            <button class="btn btn2"><a href="Register now.html">Register Now</a></button>
+          </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://i.pinimg.com/736x/cb/e5/7c/cbe57c83c66f719eb383c4c475b7331b.jpg" alt="banner">
+        </div>
+    </div>
+</section>
+
+
+<section class="categories">
+        <div class="section-tile">
+            <h2>Shop By Categories</h2>
+            <a href="" class="view-all">View All</a>
+        </div>
+
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-shirt"></i>
+                </div>
+                <div class="category-name">Clothing</div>
+                <p class="category-count">120 Products</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-pinterest"></i>
+                </div>
+                <div class="category-name">pinterest</div>
+                <p class="category-count">120 Products</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-bicycle"></i>
+                </div>
+                <div class="category-name">Clothing</div>
+                <p class="category-count">120 Products</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="category-name">Clock</div>
+                <p class="category-count">120 Products</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-shirt"></i>
+                </div>
+                <div class="category-name">Clothing</div>
+                <p class="category-count">120 Products</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">
+                    <i class="fas fa-shirt"></i>
+                </div>
+                <div class="category-name">Clothing</div>
+                <p class="category-count">120 Products</p>
+            </div>
+           
+        </div>
+      </section>
+    
+
+<section class="product">
+     <div class="section-tile">
+            <h2>Featured Product </h2>
+            <a href="product.html" class="view-all">View All</a>
+        </div>
+
+    <div class="product-grid">
+        <div class="product-card">
+            <span class="product-badge">Sale</span>
+            <div class="wishlist-btn">
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <div class="product-image">
+                <img src="https://i0.wp.com/watchcentre.pk/wp-content/uploads/2022/04/curren-8356-black-stainless-steel-mens-watch.jpg?fit=800%2C800&ssl=1">
+                <div class="quick-view">quick-view</div>
+            </div>
+
+            <div class="product-info">
+                <p class="product-category">Watches</p>
+                <h3 class="product-name">Prime watch</h3>
+                <div class="product-price">
+                    <span class="current-price">$123</span>
+                    <span class="old-price">$321</span>
+                </div>
+
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                     <span class="rating-count">(48)</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fa-solid fa-cart-arrow-down"></i>Add To Card
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <span class="product-badge">Sale</span>
+            <div class="wishlist-btn">
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <div class="product-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHZrtVbTf-cL4m6Ff1RIBuxmE13BGGCV7qMqMsvC0Zsa-PQ9r6l-FVyoWgE4V9QtEl700&usqp=CAU">
+                <div class="quick-view">quick-view</div>
+            </div>
+
+            <div class="product-info">
+                <p class="product-category">Watches</p>
+                <h3 class="product-name">Prime watch</h3>
+                <div class="product-price">
+                    <span class="current-price">$123</span>
+                    <span class="old-price">$321</span>
+                </div>
+
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                     <span class="rating-count">(48)</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fa-solid fa-cart-arrow-down"></i>Add To Card
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <span class="product-badge">Sale</span>
+            <div class="wishlist-btn">
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <div class="product-image">
+                <img src="https://cdn.shopify.com/s/files/1/0003/5815/4293/files/SV-10059_Cam001_M23.png?v=1749017401">
+                <div class="quick-view">quick-view</div>
+            </div>
+
+            <div class="product-info">
+                <p class="product-category">Watches</p>
+                <h3 class="product-name">Prime watch</h3>
+                <div class="product-price">
+                    <span class="current-price">$123</span>
+                    <span class="old-price">$321</span>
+                </div>
+
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                     <span class="rating-count">(48)</span>
+                </div>
+                <button class="add-to-cart">
+                     <i class="fa-solid fa-cart-arrow-down"></i>Add To Card
+                </button>
+            </div>
+        </div>
+    
+        <div class="product-card">
+            <span class="product-badge">Sale</span>
+            <div class="wishlist-btn">
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <div class="product-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTISyDtfDTlsKTK1OZJ4M6todFfNcGDi695qw&s">
+                <div class="quick-view">quick-view</div>
+            </div>
+
+            <div class="product-info">
+                <p class="product-category">Watches</p>
+                <h3 class="product-name">Prime watch</h3>
+                <div class="product-price">
+                    <span class="current-price">$123</span>
+                    <span class="old-price">$321</span>
+                </div>
+
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                     <span class="rating-count">(48)</span>
+                </div>
+                <button class="add-to-cart">
+                     <i class="fa-solid fa-cart-arrow-down"></i>Add To Card
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <span class="product-badge">Sale</span>
+            <div class="wishlist-btn">
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <div class="product-image">
+                <img src="https://m.media-amazon.com/images/I/613rSULBCBL._AC_SY350_QL15_.jpg">
+                <div class="quick-view">quick-view</div>
+            </div>
+
+            <div class="product-info">
+                <p class="product-category">Watches</p>
+                <h3 class="product-name">Prime watch</h3>
+                <div class="product-price">
+                    <span class="current-price">$123</span>
+                    <span class="old-price">$321</span>
+                </div>
+
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                     <span class="rating-count">(48)</span>
+                </div>
+                <button class="add-to-cart">
+                    <i class="fa-solid fa-cart-arrow-down"></i>Add To Card
+                </button>
+            </div>
+        </div>
+        <div class="product-card">
+            <span class="product-badge">Sale</span>
+            <div class="wishlist-btn">
+                <i class="fas fa-heart"></i>
+            </div>
+
+            <div class="product-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrPIrGNpAYW5S2dqvyIS9v4ze5k3oRDVYmSg&s">
+                <div class="quick-view">quick-view</div>
+            </div>
+
+            <div class="product-info">
+                <p class="product-category">Watches</p>
+                <h3 class="product-name">Prime watch</h3>
+                <div class="product-price">
+                    <span class="current-price">$123</span>
+                    <span class="old-price">$321</span>
+                </div>
+
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                     <span class="rating-count">(48)</span>
+                </div>
+                <button class="add-to-cart">
+                 <i class="fa-solid fa-cart-arrow-down"></i>Add To Card
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-container"><!-- yahan sahi class -->
+        
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-truck"></i>
+            </div>
+            <div class="feature-content">
+                <h3>Free shipping</h3>
+                <p>Free shipping on all order over 50$</p>
+            </div>
+        </div>
+
+        <div class="feature-card"><!-- yahan bhi correct -->
+            <div class="feature-icon">
+              <i class="fa-solid fa-arrow-rotate-right"></i>
+            </div>
+            <div class="feature-content">
+                <h3>Easy Return</h3>
+                <p>30-day hessel-free return policy</p>
+            </div>
+        </div>
+
+        <div class="feature-card"><!-- correct -->
+            <div class="feature-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="feature-content">
+                <h3>Secure Payment</h3>
+                <p>100% secure checkout with ssl encryption</p>
+            </div>
+        </div>
+   
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fas fa-headset"></i>
+            </div>
+            <div class="feature-content">
+                <h3>24/7 support</h3>
+                <p>Dedicated customer support anytime</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h3>Shopiverse</h3>
+            <p>Your premium fashion Destination<br>
+            offering high quality Product with<br>
+        exceptional service</p>
+        <div class="social-link">
+            <a href=""><i class="fa-brands fa-facebook"></i></a>
+            <a href=""><i class="fa-brands fa-twitter"></i></a>
+            <a href=""><i class="fa-brands fa-instagram"></i></a>
+            <a href=""><i class="fa-brands fa-pinterest"></i></a>
+        </div>
+        </div>
+        <div class="footer-col">
+            <h3>Quick View</h3>
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="product.html">Shop</a></li>
+                <li><a href="About us.html">About us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="">Blog</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Help & Info</h3>
+            <ul>
+                <li><a href="">Track Order</a></li>
+                <li><a href="">Return & Refunds shopping Info</a></li>
+                <li><a href="">FAQs</a></li>
+                <li><a href="">Privacy Policy</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Newletter</h3>
+            <p>Subscribe to get 10% off First order<br>
+            and updates on new arrivals</p>
+            <div class="newsletter">
+                <input type="email" placeholder="Your email address">
+                <button>Subscribe</button>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        &copy;2025 shopiverse. All right Reserved
+    </div>
+</footer>
+</body>
+</html>
